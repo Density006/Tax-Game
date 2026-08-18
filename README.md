@@ -2,6 +2,8 @@
 
 **A playable crash course in Australian tax and superannuation, for anyone about to start their first job.**
 
+Made by Nate and Isiah.
+
 Six shifts, one bin chicken, and a final boss named Debra from Payroll who is still fairly sure the
 Super Guarantee is 9.5%.
 
