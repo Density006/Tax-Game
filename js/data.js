@@ -49,7 +49,7 @@ export const SHIFTS = [
     id: "boss",
     num: "BOSS FIGHT",
     title: "Debra From Payroll",
-    blurb: "She has been meaning to fix that. For three years. Fourteen questions, three lives.",
+    blurb: "She has been meaning to fix that. For three years. Fifteen questions, three lives.",
     reward: "Certified adult",
     colour: "#ff3d81",
     boss: true,
@@ -176,11 +176,11 @@ export const BRACKET_QUIZ = [
     q: "The tax-free threshold is $18,200. So the first dollar of tax hits at $18,201, right?",
     options: [
       "Correct, $18,201 exactly.",
-      "Actually you pay nothing until about $22,867, thanks to the Low Income Tax Offset.",
-      "Wrong, tax starts at $45,000.",
+      "No, you can earn roughly $23,867 from a job before paying a cent.",
+      "Wrong, tax does not start until $45,000.",
     ],
     answer: 1,
-    why: "The Low Income Tax Offset knocks up to <strong>$700</strong> off your tax bill, which cancels out the 15% charged on the first $4,667 above the threshold. So the <em>effective</em> tax-free point is around <strong>$22,867</strong>. It shrinks as your income climbs.",
+    why: "$18,200 <em>is</em> the tax-free threshold, and it has not moved since 2012. But two things stack on top of it. The Low Income Tax Offset knocks up to <strong>$700</strong> off your bill, cancelling the 15% charged on the next $4,667 and taking you to <strong>$22,867</strong> of taxable income. Then the standard <strong>$1,000</strong> work expenses deduction comes off your wages automatically, so about <strong>$23,867</strong> of actual earnings still leaves you owing nothing. Your employer withholds along the way regardless, which is exactly why refunds exist.",
   },
   {
     q: "Your payslip shows tax withheld every week. What is that money, technically?",
@@ -209,7 +209,7 @@ export const PAYSLIP = {
       value: "$327.60",
       flaw: true,
       title: "That rate is too low",
-      why: "The national minimum wage is <strong>$26.44 an hour</strong> from 1 July 2026 ($1,004.90 a week), and a casual on it must get at least <strong>$33.05</strong> once the 25% loading is added. Most retail and hospitality workers are covered by an award with junior rates by age (a 19 year old often sits at 80% of the adult rate) but $18.20 flat for a 19 year old casual does not clear it. Check your award on fairwork.gov.au.",
+      why: "The national minimum wage is <strong>$26.44 an hour</strong> from 1 July 2026 ($1,004.90 a week), and a casual on it must get at least <strong>$33.05</strong> once the 25% loading is added. Under 21 you can lawfully be paid a <strong>junior percentage</strong> of the adult rate, but even the lowest legal rate for a 19 year old is well above this: $21.82 award-free, or <strong>$27.27</strong> as a casual. A retail or fast food award usually pays a 19 year old 80% of the adult rate for their level, which is higher again. $18.20 for a 19 year old casual clears none of it. Check your exact rate on the Fair Work pay calculator.",
     },
     {
       id: "hours",
@@ -289,7 +289,7 @@ export const SUPER_FACTS = [
     accent: "#39e0ff",
     h: "Under 18? The 30 hour rule",
     p: "If you are under 18 you are only entitled to super for a week where you work <b>more than 30 hours</b>. Turn 18 and that rule disappears: every hour earns super.",
-    note: "The old $450 a month minimum was abolished on 1 July 2022. So from 18, even a single four hour shift earns super.",
+    note: "The old $450 a month minimum was abolished on 1 July 2022, so from 18 even a single four hour shift earns super. Being under 18 stings twice though: your legal minimum wage is also a percentage of the adult rate until you turn 21. The Toolbox has the table by age.",
   },
   {
     accent: "#a67bff",
@@ -385,6 +385,18 @@ export const BOSS_QUESTIONS = [
     why: "Under 18 the entitlement only kicks in for a week where you work <strong>more than 30 hours</strong>. The $450 a month threshold was abolished in July 2022 and applies to nobody now.",
   },
   {
+    q: "You are 16, working weekends at a fast food place. Can they legally pay you less than the adult minimum wage?",
+    options: [
+      "No, the minimum wage is the minimum wage",
+      "Yes, junior rates apply until you turn 21",
+      "Only while you are still at school",
+      "Only for your first three months",
+    ],
+    answer: 1,
+    taunt: "You are 16, so legally I pay you in vibes.",
+    why: "<strong>Junior rates</strong> are lawful until you turn 21. Award-free, a 16 year old gets <strong>47.3%</strong> of the adult minimum wage and someone under 16 gets 36.8%, climbing to 97.7% at 20. Retail and fast food awards usually pay a 16 year old 50% of the adult rate for their level, rising about 10 points a birthday. The 25% casual loading still goes on top of the junior rate, not instead of it. And from <strong>1 December 2026</strong> junior rates for 18 to 20 year olds are being phased out of the retail, fast food and pharmacy awards entirely.",
+  },
+  {
     q: "You have two casual jobs. Where do you claim the tax-free threshold?",
     options: ["Both, that is the point of it", "Neither, two jobs means no threshold", "One only, usually the higher paying job", "Split it 50/50 between them"],
     answer: 2,
@@ -465,7 +477,8 @@ export const DEBRA_DEFEAT = [
 /* ---------------------------------------------------------------- TOOLBOX */
 export const CHEATSHEET = [
   ["Tax-free threshold", "First $18,200 of income, taxed at 0%", "$18,200"],
-  ["Effective tax-free point", "Once the Low Income Tax Offset is counted", "~$22,867"],
+  ["Effective tax-free point", "Taxable income, once the Low Income Tax Offset is in", "~$22,867"],
+  ["Wages you can earn tax free", "The same, after the automatic $1,000 deduction", "~$23,867"],
   ["Tax rate, $18,201 to $45,000", "Your likely first-job bracket, 14% from 1 July 2027", "15%"],
   ["Tax rate, $45,001 to $135,000", "The next slice only, not all of it", "30%"],
   ["Medicare levy", "On top of income tax, phases in from ~$28,011", "2%"],
@@ -478,16 +491,37 @@ export const CHEATSHEET = [
   ["Preservation age", "Born after June 1964", "60"],
   ["National minimum wage", "From 1 July 2026, before casual loading", "$26.44/hr"],
   ["Casual on the minimum wage", "Minimum wage plus the 25% loading", "$33.05/hr"],
+  ["Junior rates, under 21", "Percentage of the adult rate, rising with each birthday", "36.8-97.7%"],
+  ["Award-free minimum at 16", "Before the casual loading is added", "$12.51/hr"],
   ["Casual loading", "Instead of paid leave and notice", "25%"],
   ["Payslip deadline", "After each pay, by law", "1 work day"],
   ["Super payment deadline", "Received by your fund after each payday", "7 bus. days"],
   ["Standard deduction", "Work expenses, no receipts, from 2026-27", "$1,000"],
+  ["Working Australians Tax Offset", "New offset for workers, from 1 July 2027", "$250"],
   ["Tax return deadline", "Lodging yourself through myTax", "31 October"],
   ["Keep records for", "From the date you lodge", "5 years"],
   ["Working from home rate", "Fixed rate method, per hour", "$0.70/hr"],
   ["HELP repayment threshold", "Marginal repayments start above this", "$69,528"],
   ["First Home Super Saver", "Voluntary contributions you can withdraw", "$50,000"],
 ];
+
+export const JUNIOR_NOTE = {
+  intro: `Nobody warns you about this one. Until you turn <b>21</b> your legal minimum is a percentage of the adult
+    rate, set by your age. It is not your boss being stingy, it is written into the wage order and into most awards,
+    and it is why your 22 year old co-worker doing identical shifts takes home noticeably more than you do.`,
+  awards: `The table above is the <b>award-free</b> safety net. Most first jobs are covered by an award instead, where
+    the percentage applies to the adult rate for your classification, which already sits above the national minimum
+    wage. Under the General Retail and Fast Food awards a junior is usually on 45 to 50% under 16, then 50%, 60%,
+    70%, 80% and 90% as each birthday passes. That means the award dollar figure is normally <i>higher</i> than the
+    award-free one, so look yours up rather than assuming.`,
+  change: `The Fair Work Commission decided on 31 March 2026 to abolish junior rates for <b>18 to 20 year olds</b>
+    under the retail, fast food and pharmacy awards. They get phased out over four years, and an 18 to 20 year old
+    moves to the full adult rate once they have <b>six months of service</b> with that employer. Nothing changes for
+    workers <b>under 18</b>, who stay on junior rates, so the table above still applies to you.`,
+  loading: `Three things that are true no matter how young you are: the <b>25% casual loading</b> goes on top of your
+    junior rate rather than instead of it, penalty rates for nights, weekends and public holidays apply to you as
+    well, and being 15 does not make unpaid trial shifts legal beyond a genuinely brief demonstration.`,
+};
 
 export const LINKS = [
   ["ato.gov.au/tfn", "https://www.ato.gov.au/individuals-and-families/tax-file-number", "Apply for a tax file number. Free. Always free."],

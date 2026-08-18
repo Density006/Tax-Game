@@ -4,10 +4,12 @@
    payslip calculator, the first week checklist, the numbers,
    and the only links worth bookmarking.
    ============================================================ */
-import { CHEATSHEET, LINKS, SHIFTS } from "../data.js";
+import { CHEATSHEET, LINKS, SHIFTS, JUNIOR_NOTE } from "../data.js";
 import {
   payRun, assess, money, money2, pct, PERIODS, SUPER, MIN_WAGE_HOURLY,
-  NO_TFN_RATE, FY, projectSuper, CASUAL_LOADING,
+  NO_TFN_RATE, FY, projectSuper, CASUAL_LOADING, MIN_WAGE_WEEKLY,
+  JUNIOR_NMW, JUNIOR_AWARD_PCT, juniorHourly, WATO, STANDARD_DEDUCTION,
+  effectiveTaxFreePoint, effectiveTaxFreeEarnings,
 } from "../tax.js";
 import { h, levelShell, speech, footNav, setProgress, escapeHtml } from "../ui.js";
 import { sfx } from "../audio.js";
@@ -89,14 +91,69 @@ export function mount({ next }) {
     </section>
 
     <section class="panel">
+      <p class="eyebrow">Under 21? Your minimum wage is lower</p>
+      <h2 style="font-size:clamp(19px,3.2vw,27px)">Junior rates, by age</h2>
+      <p class="lede" style="font-size:14px;margin-top:8px">${JUNIOR_NOTE.intro}</p>
+      <div class="scrollx" style="margin-top:16px">
+        <table class="tbl">
+          <thead>
+            <tr>
+              <th>Your age</th>
+              <th>Share of the adult minimum</th>
+              <th>Award-free minimum</th>
+              <th>Same, as a casual</th>
+              <th>Retail / fast food award</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${JUNIOR_NMW.map((j, i) => `<tr${j.pct >= 1 ? ' style="opacity:0.72"' : ""}>
+              <td><b>${j.label}</b></td>
+              <td>${(j.pct * 100).toFixed(1)}%</td>
+              <td>$${juniorHourly(j.pct).toFixed(2)}/hr</td>
+              <td>$${juniorHourly(j.pct, { casual: true }).toFixed(2)}/hr</td>
+              <td>${Math.round(JUNIOR_AWARD_PCT.retail[i] * 100)}% / ${Math.round(JUNIOR_AWARD_PCT.fastFood[i] * 100)}%</td>
+            </tr>`).join("")}
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:12.5px;color:var(--muted);margin-top:12px;line-height:1.6">
+        Each percentage above is applied to the ${money2(MIN_WAGE_WEEKLY)} weekly national minimum wage across a
+        38 hour week, which is how the wage order sets junior pay from 1 July 2026.
+      </p>
+      <div class="grid grid--2" style="margin-top:14px">
+        <div class="mythbox" style="border-color:var(--cyan);background:rgba(57,224,255,0.08)">
+          <h4 style="color:var(--cyan)">Awards usually pay more than this</h4>
+          <p>${JUNIOR_NOTE.awards}</p>
+        </div>
+        <div class="mythbox" style="border-color:var(--amber);background:rgba(255,176,32,0.09)">
+          <h4 style="color:var(--amber)">Changing from 1 December 2026</h4>
+          <p>${JUNIOR_NOTE.change}</p>
+        </div>
+      </div>
+      <div class="mythbox" style="border-color:var(--lime);background:rgba(200,255,46,0.07);margin-top:14px">
+        <h4 style="color:var(--lime)">True at any age</h4>
+        <p>${JUNIOR_NOTE.loading}</p>
+      </div>
+    </section>
+
+    <section class="panel">
       <p class="eyebrow">Payslip machine</p>
       <h2 style="font-size:clamp(19px,3.2vw,27px)">Work out what should land in your account</h2>
       <div class="toolgrid" style="margin-top:14px">
         <div class="stack">
           <div class="field">
+            <span>Your age</span>
+            <select class="select" data-f="age">
+              ${JUNIOR_NMW.map((j, i) => `<option value="${i}"${j.pct >= 1 ? " selected" : ""}>${j.label}</option>`).join("")}
+            </select>
+            <small data-agehint></small>
+            <button class="btn btn--ghost" type="button" data-usefloor
+              style="font-size:11px;min-height:36px;padding:7px 12px;justify-self:start">Use that rate</button>
+          </div>
+          <div class="field">
             <span>Hourly rate, before casual loading</span>
-            <input class="input" type="number" min="10" max="200" step="0.05" value="${MIN_WAGE_HOURLY}" data-f="rate" />
-            <small>National minimum wage is $${MIN_WAGE_HOURLY.toFixed(2)} an hour from 1 July 2026, or $${(MIN_WAGE_HOURLY * (1 + CASUAL_LOADING)).toFixed(2)} for a casual. Your award may be higher, and junior rates are a percentage of the adult rate.</small>
+            <input class="input" type="number" min="5" max="200" step="0.01" value="${MIN_WAGE_HOURLY}" data-f="rate" />
+            <small>Your award rate may well be higher than the minimum above, so check the Fair Work pay calculator and type the real one in here.</small>
           </div>
           <div class="field">
             <span>Ordinary hours this pay</span>
@@ -143,9 +200,11 @@ export function mount({ next }) {
       </div>
       <p style="font-size:12px;color:var(--muted);margin-top:12px;line-height:1.6">
         Thresholds get indexed and rates get legislated. The second bracket already dropped from 16% to 15% on
-        1 July 2026 and is legislated to fall to 14% on 1 July 2027, Medicare levy thresholds move most years (the
-        ones above are the latest published), and the minimum wage changes every 1 July. Treat this as a snapshot,
-        not scripture.
+        1 July 2026 and is legislated to fall to 14% on 1 July 2027. The <b>$18,200 tax-free threshold itself has not
+        moved since 2012</b>, but the offsets stacked on top of it keep growing: the new <b>Working Australians Tax
+        Offset</b> adds ${money(WATO.amount)} from ${WATO.from}, which the government reckons lifts the effective
+        tax-free point for wage earners to about $24,985. Medicare levy thresholds move most years (the ones above are
+        the latest published) and the minimum wage changes every 1 July. Treat this as a snapshot, not scripture.
       </p>
     </section>
 
@@ -168,6 +227,13 @@ export function mount({ next }) {
     return Number.isFinite(v) ? v : fallback;
   }
 
+  const ageHint = body.querySelector("[data-agehint]");
+
+  function juniorFloor() {
+    const j = JUNIOR_NMW[Number(f.age.value)] ?? JUNIOR_NMW[JUNIOR_NMW.length - 1];
+    return { ...j, hourly: juniorHourly(j.pct), casualHourly: juniorHourly(j.pct, { casual: true }) };
+  }
+
   function calc() {
     const cycle = f.cycle.value;
     const opts = {
@@ -183,6 +249,14 @@ export function mount({ next }) {
     const r = payRun(opts);
     const periods = PERIODS[cycle];
     const a = assess(r.annualGross, { help: opts.help });
+    const jf = juniorFloor();
+
+    ageHint.innerHTML = jf.pct >= 1
+      ? `At 21 or over you get the full national minimum wage: <b>$${jf.hourly.toFixed(2)}</b> an hour, or
+         <b>$${jf.casualHourly.toFixed(2)}</b> as a casual.`
+      : `At ${jf.label} the award-free minimum is <b>${(jf.pct * 100).toFixed(1)}%</b> of the adult rate, so
+         <b>$${jf.hourly.toFixed(2)}</b> an hour, or <b>$${jf.casualHourly.toFixed(2)}</b> once the casual loading
+         is on top. Most awards pay a junior more than this.`;
 
     out.innerHTML = `
       <header class="payslip__head">
@@ -216,8 +290,12 @@ export function mount({ next }) {
     const flags = [];
     if (!opts.tfn) flags.push(`No TFN means <b>${pct(NO_TFN_RATE, 0)}</b> withheld instead of ${money2(payRun({ ...opts, tfn: true }).tax)}. That gap is ${money2(r.tax - payRun({ ...opts, tfn: true }).tax)} of your money sitting with the ATO until you lodge.`);
     if (!f.threshold.checked) flags.push("Not claiming the tax-free threshold withholds more from dollar one, which is correct for a second job but wrong for your only job.");
-    if (opts.hourlyRate < MIN_WAGE_HOURLY && !opts.casual) flags.push(`$${opts.hourlyRate.toFixed(2)} is below the national minimum wage. Junior rates can be legitimately lower by age, so check the Fair Work pay calculator.`);
-    if (r.annualGross > 0 && r.annualGross < 18200) flags.push("On this pattern you would earn under the tax-free threshold, so most or all withheld tax comes back when you lodge. Lodge anyway.");
+    if (opts.hourlyRate < jf.hourly - 0.005) {
+      flags.push(jf.pct >= 1
+        ? `$${opts.hourlyRate.toFixed(2)} is below the $${jf.hourly.toFixed(2)} national minimum wage for your age. Check the Fair Work pay calculator, then ask your employer about it in writing.`
+        : `$${opts.hourlyRate.toFixed(2)} is below even the award-free minimum of $${jf.hourly.toFixed(2)} for someone aged ${jf.label.toLowerCase()}. Junior rates are lower than the adult rate, but not this low, and an award would set it higher again.`);
+    }
+    if (r.annualGross > 0 && r.annualGross < effectiveTaxFreeEarnings()) flags.push(`On this pattern you would earn about ${money(r.annualGross)} a year, under the ${money(effectiveTaxFreeEarnings())} you can earn before any tax is actually payable (the $18,200 threshold, plus the Low Income Tax Offset, plus the automatic ${money(STANDARD_DEDUCTION)} deduction). Anything withheld comes back when you lodge, so lodge.`);
     if (opts.overtimeHours > 0) flags.push("Overtime is included in the tax above but excluded from super, which is exactly how qualifying earnings work.");
     caveat.innerHTML = `${flags.map((x) => `\u{26A0}\u{FE0F} ${x}`).join("<br/><br/>") || "Looks like a normal, boring, correctly paid job. Ideal."}
       <br/><br/>Estimates only, single resident, no dependants, no other income and no Medicare levy surcharge or exemption.
@@ -235,6 +313,12 @@ export function mount({ next }) {
   body.querySelectorAll("[data-f]").forEach((el) => {
     el.addEventListener("input", calc);
     el.addEventListener("change", () => { sfx.click(); calc(); });
+  });
+
+  body.querySelector("[data-usefloor]").addEventListener("click", () => {
+    f.rate.value = juniorFloor().hourly.toFixed(2);
+    sfx.coin();
+    calc();
   });
 
   calc();

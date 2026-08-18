@@ -51,6 +51,43 @@ export const MIN_WAGE_HOURLY = 26.44;   // national minimum wage, 1 July 2026
 export const MIN_WAGE_WEEKLY = 1004.90; // 38 hour week
 export const CASUAL_LOADING = 0.25;
 
+/* Junior rates. Until you turn 21 you can legally be paid a percentage of the
+   adult rate, which is the single biggest surprise on a first payslip.
+   This is the scale for award-free employees, set by the national minimum
+   wage order. Percentages are of the full adult national minimum wage. */
+export const JUNIOR_NMW = [
+  { label: "Under 16",    pct: 0.368 },
+  { label: "16",          pct: 0.473 },
+  { label: "17",          pct: 0.578 },
+  { label: "18",          pct: 0.683 },
+  { label: "19",          pct: 0.825 },
+  { label: "20",          pct: 0.977 },
+  { label: "21 or over",  pct: 1.000 },
+];
+
+/* Most real first jobs sit under an award instead, where the junior percentage
+   applies to the adult rate for that classification, which is itself above the
+   national minimum wage. Same age order as JUNIOR_NMW. */
+export const JUNIOR_AWARD_PCT = {
+  retail:   [0.45, 0.50, 0.60, 0.70, 0.80, 0.90, 1],
+  fastFood: [0.40, 0.50, 0.60, 0.70, 0.80, 0.90, 1],
+};
+
+/**
+ * Award-free minimum for a junior, optionally with the casual loading added.
+ * The percentage is applied to the weekly national minimum wage and then
+ * divided across a 38 hour week, which is how the wage order does it and the
+ * only way to land on the published cents.
+ */
+export function juniorHourly(pct, { casual = false } = {}) {
+  const base = pct >= 1 ? MIN_WAGE_HOURLY : (MIN_WAGE_WEEKLY / 38) * pct;
+  return base * (casual ? 1 + CASUAL_LOADING : 1);
+}
+
+/* Working Australians Tax Offset: $250, non-refundable, for people with net
+   labour income. Law since June 2026 but it does not start until 2027-28. */
+export const WATO = { amount: 250, from: "2027-28" };
+
 /* Standard deduction for work-related expenses, from the 2026-27 income year.
    Applied automatically, no spending and no records required, and reduced by
    any work-related expenses you claim instead. */
@@ -159,10 +196,23 @@ export function marginalRate(taxable, { help = false } = {}) {
   return rate;
 }
 
-/** Effective tax-free point once LITO is counted in. */
+/**
+ * Effective tax-free point in terms of TAXABLE income, once the Low Income
+ * Tax Offset is counted in. The statutory tax-free threshold is $18,200, but
+ * LITO wipes out the tax charged on the slice above it.
+ */
 export function effectiveTaxFreePoint() {
   const secondRate = BRACKETS[1].rate;
   return BRACKETS[1].from + LITO.max / secondRate;
+}
+
+/**
+ * What you can actually EARN from a job before paying a cent of tax. Since
+ * 2026-27 the standard $1,000 work-related deduction is applied automatically,
+ * so it lifts the taxable-income point above by a further $1,000 of wages.
+ */
+export function effectiveTaxFreeEarnings() {
+  return effectiveTaxFreePoint() + STANDARD_DEDUCTION;
 }
 
 export const PERIODS = { weekly: 52, fortnightly: 26, monthly: 12 };

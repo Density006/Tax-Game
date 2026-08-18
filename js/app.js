@@ -2,7 +2,7 @@
    app.js : router, title screen, shift board, certificate
    ============================================================ */
 import { SHIFTS, RANKS, BRUCE_LINES, CHEATSHEET } from "./data.js";
-import { FY, SUPER, NO_TFN_RATE, BRACKETS, money, pct, effectiveTaxFreePoint } from "./tax.js";
+import { FY, SUPER, NO_TFN_RATE, BRACKETS, money, pct, effectiveTaxFreeEarnings, STANDARD_DEDUCTION } from "./tax.js";
 import { h, bruce, speech, escapeHtml, pick } from "./ui.js";
 import { sfx } from "./audio.js";
 import { toast, confetti, countUp } from "./fx.js";
@@ -80,7 +80,7 @@ function titleScreen() {
       <div class="title__facts">
         <div class="factchip"><b>${pct(NO_TFN_RATE, 0)}</b><span>of your pay withheld if you never hand over a tax file number</span></div>
         <div class="factchip"><b>${pct(SUPER.rate, 0)}</b><span>super your employer must pay on top of your wage</span></div>
-        <div class="factchip"><b>${money(effectiveTaxFreePoint())}</b><span>what you can really earn before paying a cent of tax</span></div>
+        <div class="factchip"><b>${money(effectiveTaxFreeEarnings())}</b><span>what you can actually earn from a job before paying a cent of tax</span></div>
         <div class="factchip"><b>${pct(BRACKETS[1].rate, 0)}</b><span>the tax rate on your first job's dollars, not 30%</span></div>
       </div>
       <p style="font-size:12.5px;color:var(--muted);max-width:560px">
@@ -189,7 +189,7 @@ function certificateScreen() {
         <p class="eyebrow">The five things worth remembering forever</p>
         <ol style="margin:0;padding-left:20px;font-size:14.5px;line-height:1.75">
           <li>A tax file number is free, permanent, and only shared with the ATO, your employer, your super fund and your bank. No TFN inside 28 days means <b>${pct(NO_TFN_RATE, 0)}</b> withheld.</li>
-          <li>Tax rates are marginal. Earning more is never a net loss, and your average rate is always lower than your top bracket.</li>
+          <li>Tax rates are marginal. Earning more is never a net loss, and your average rate is always lower than your top bracket. The threshold is $18,200, but offsets and the automatic ${money(STANDARD_DEDUCTION)} deduction mean about <b>${money(effectiveTaxFreeEarnings())}</b> of wages is genuinely tax free.</li>
           <li>Super is <b>${pct(SUPER.rate, 0)}</b> paid on top of your wage, taxed at <b>${pct(SUPER.contributionsTax, 0)}</b> inside the fund, locked until 60, and it is the highest paid job your money will ever have.</li>
           <li>Read every payslip: rate, hours, PAYG, deductions, super. Then check myGov to confirm the super actually landed.</li>
           <li>Lodge between 1 July and 31 October. From 2026-27 a standard <b>$1,000</b> work-related deduction lands automatically with no receipts, so only itemise if your real expenses beat it, and then keep every record for five years.</li>

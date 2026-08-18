@@ -18,7 +18,7 @@ export function mount({ next }) {
       id: "boss",
       num: META.num,
       title: "Debra From Payroll",
-      lede: "Debra has run payroll at Chook's Chicken Shack since 2011 using a spreadsheet named final_FINAL_v3.xlsx. Fourteen questions. Three lives. Everything you learned is on the table.",
+      lede: "Debra has run payroll at Chook's Chicken Shack since 2011 using a spreadsheet named final_FINAL_v3.xlsx. Fifteen questions. Three lives. Everything you learned is on the table.",
       colour: META.colour,
     })
   );
