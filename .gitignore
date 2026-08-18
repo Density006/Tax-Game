@@ -1,0 +1,13 @@
+# Vercel
+.vercel
+
+# Editors and OS cruft
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+
+# Nothing here needs a build step, but just in case
+node_modules/
+npm-debug.log*
