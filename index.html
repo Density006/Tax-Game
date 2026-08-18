@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>First Job, No Clue: The Aussie Tax &amp; Super Survival Game</title>
+<meta name="description" content="A funny, playable crash course in Australian tax and superannuation for your first job: tax file numbers, tax brackets, payslips, super, and deductions." />
+<meta name="theme-color" content="#0c0a18" />
+<meta name="color-scheme" content="dark light" />
+<meta property="og:title" content="First Job, No Clue" />
+<meta property="og:description" content="Survive your first job. Learn tax, TFNs, payslips and super, with a bin chicken as your financial adviser." />
+<meta property="og:type" content="website" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/css/base.css" />
+<link rel="stylesheet" href="/css/game.css" />
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="hud" id="hud" hidden>
+  <button class="hud__home" id="btn-home" type="button" title="Back to the shift board">
+    <span class="hud__logo">FJNC</span>
+  </button>
+  <nav class="hud__rail" id="shift-rail" aria-label="Shift progress"></nav>
+  <div class="hud__stats">
+    <div class="stat" title="Experience points, earned by being right">
+      <span class="stat__label">XP</span>
+      <span class="stat__value" id="stat-xp">0</span>
+    </div>
+    <div class="stat stat--streak" title="Correct answers in a row">
+      <span class="stat__label">STREAK</span>
+      <span class="stat__value" id="stat-streak">0</span>
+    </div>
+    <button class="iconbtn" id="btn-sound" type="button" aria-pressed="true" title="Toggle sound">
+      <span id="sound-glyph">SOUND ON</span>
+    </button>
+  </div>
+</header>
+
+<main id="app" class="app" tabindex="-1">
+  <noscript>
+    <section class="panel stack" style="margin-top:20px">
+      <h1 style="font-size:26px">First Job, No Clue</h1>
+      <p class="lede">The game needs JavaScript, but here is the short version anyway, for your first job in Australia:</p>
+      <ol style="line-height:1.8;font-size:15px">
+        <li>Apply for a <strong>tax file number</strong>. It is free from the ATO. If you do not give it to your employer within 28 days, they must withhold 47% of your pay.</li>
+        <li>Set up <strong>myGov</strong> and link the ATO. That is where you give your TFN to a new employer, watch your super arrive and lodge your return.</li>
+        <li>Claim the <strong>tax-free threshold</strong> from one employer only, usually the highest paying. The first $18,200 you earn is taxed at 0%.</li>
+        <li>Tax rates are <strong>marginal</strong>: only the dollars inside a bracket pay that bracket's rate, so earning more never leaves you worse off.</li>
+        <li>Your employer must pay <strong>12% superannuation</strong> on top of your wage, into a fund you can choose. Under 18 you need to work more than 30 hours in a week to be entitled.</li>
+        <li>Read every <strong>payslip</strong>: hourly rate, all your hours, PAYG withheld, deductions you actually authorised, and super.</li>
+        <li>Lodge your tax return between <strong>1 July and 31 October</strong>, claim only what you spent and can prove, and keep records for five years.</li>
+      </ol>
+      <p class="lede">Everything above comes from <a href="https://www.ato.gov.au">ato.gov.au</a>, <a href="https://www.fairwork.gov.au">fairwork.gov.au</a> and <a href="https://moneysmart.gov.au">moneysmart.gov.au</a>.</p>
+    </section>
+  </noscript>
+</main>
+
+<div class="toast-stack" id="toast-stack" aria-live="polite" aria-atomic="false"></div>
+<div class="confetti-layer" id="confetti" aria-hidden="true"></div>
+
+<footer class="sitefoot">
+  <p><strong>Reality check:</strong> this is general information for education and laughs, not personal financial or tax advice.
+  Figures reflect the 2025-26 Australian financial year and get indexed or legislated away regularly.
+  Before you act, check
+  <a href="https://www.ato.gov.au" target="_blank" rel="noopener noreferrer">ato.gov.au</a>,
+  <a href="https://www.fairwork.gov.au" target="_blank" rel="noopener noreferrer">fairwork.gov.au</a> and
+  <a href="https://moneysmart.gov.au" target="_blank" rel="noopener noreferrer">moneysmart.gov.au</a>.</p>
+</footer>
+
+<script type="module" src="/js/app.js"></script>
+</body>
+</html>
