@@ -3,7 +3,7 @@
    Twelve receipts, two bins. The three golden rules are printed
    right there, and people will still try to claim their haircut.
    ============================================================ */
-import { DEDUCTIONS, DEDUCTION_RULES, SHIFTS } from "../data.js";
+import { DEDUCTIONS, DEDUCTION_RULES, STANDARD_DEDUCTION_NOTE, SHIFTS } from "../data.js";
 import { h, levelShell, speech, setProgress, footNav, shuffle } from "../ui.js";
 import { sfx } from "../audio.js";
 import { toast, confetti, shake } from "../fx.js";
@@ -23,7 +23,7 @@ export function mount({ next }) {
       id: "deductions",
       num: META.num,
       title: "Deduction or Delusion",
-      lede: "A deduction reduces the income you get taxed on, so a $100 deduction at a 16% marginal rate saves you $16, not $100. Sort twelve receipts into the right bin.",
+      lede: "A deduction reduces the income you get taxed on, so a $100 deduction at a 15% marginal rate saves you $15, not $100. Sort twelve receipts into the right bin.",
       colour: META.colour,
     })
   );
@@ -38,9 +38,7 @@ export function mount({ next }) {
         ${DEDUCTION_RULES.map((r) => `<li>${r}</li>`).join("")}
       </ol>
       <p style="font-size:12.5px;color:var(--muted);margin-top:10px;line-height:1.55">
-        Bonus rule for first jobs: if your <b>total</b> work expenses come to $300 or less you can claim without receipts,
-        but you still have to have actually spent the money and be able to explain how you worked it out. Also, if your
-        employer reimbursed you, it is theirs, not yours.
+        ${STANDARD_DEDUCTION_NOTE}
       </p>
     </div>
 

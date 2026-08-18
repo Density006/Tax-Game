@@ -15,16 +15,16 @@ I am ready to start my first job?*
 | Shift | Game | Concepts covered |
 | --- | --- | --- |
 | 01 | **The TFN Heist** (swipe legit vs dodgy) | What a tax file number is, applying free through the ATO with myID / Australia Post / Services Australia, the 28 day window, the 47% no-TFN withholding rate, claiming the tax-free threshold on one job only, TFN scams, sham contracting via an ABN |
-| 02 | **The Lasagne of Taxation** (live bracket lab + quiz) | Marginal vs average rates, the 2025-26 brackets, the tax-free threshold, the Low Income Tax Offset and the real $22,575 tax-free point, the Medicare levy and its 10c phase-in, the "sneaky 23% zone" between $37,500 and $45,000, PAYG withholding vs your final assessment, HELP repayments |
+| 02 | **The Lasagne of Taxation** (live bracket lab + quiz) | Marginal vs average rates, the 2026-27 brackets, the tax-free threshold, the Low Income Tax Offset and the real $22,867 tax-free point, the Medicare levy and its 10c phase-in, the "sneaky 22% zone" between $37,500 and $45,000, PAYG withholding vs your final assessment, HELP repayments |
 | 03 | **Payslip CSI** (find the eight planted errors) | Every line of a payslip, award and junior rates, casual loading, penalty rates, unlawful deductions, no-TFN withholding, the 12% Super Guarantee, accrued vs actually paid super, the payslip-within-one-working-day rule |
-| 04 | **The Time Machine** (compounding simulator) | Super Guarantee on ordinary time earnings, why overtime is excluded, the under-18 30 hour rule, fund choice and stapling, the 15% contributions tax, LISTO, contribution caps, preservation age 60, First Home Super Saver, and a live model of what fees do to 43 years of compounding |
-| 05 | **Deduction or Delusion** (sort the receipts) | The three golden rules of deductions, uniforms vs conventional clothing, travel between workplaces vs commuting, apportioning phone and laptop use, the $300 substantiation rule, fines, tax agent fees, working-from-home rates, lodging and non-lodgment advice |
+| 04 | **The Time Machine** (compounding simulator) | Super Guarantee on qualifying earnings, why overtime is still excluded, the under-18 30 hour rule, fund choice and stapling, the 15% contributions tax, LISTO, contribution caps, preservation age 60, First Home Super Saver, and a live model of what fees do to 43 years of compounding |
+| 05 | **Deduction or Delusion** (sort the receipts) | The three golden rules of deductions, uniforms vs conventional clothing, travel between workplaces vs commuting, apportioning phone and laptop use, the new $1,000 standard deduction, fines, tax agent fees, working-from-home rates, lodging and non-lodgment advice |
 | Boss | **Debra From Payroll** (14 questions, 3 lives) | Everything above, under pressure |
 | Bonus | **The Toolbox** | An eight step first-job checklist, a working payslip calculator (gross, PAYG, net, super, annual projection), a numbers cheat sheet, and links to the ATO, Fair Work and Moneysmart |
 
 The maths is real, not hand-waved: `js/tax.js` implements the bracket calculation, the Low Income Tax
 Offset taper, the Medicare levy phase-in, marginal rate composition, PAYG withholding by pay cycle,
-Super Guarantee on ordinary time earnings only, and a month-by-month compounding projection net of
+Super Guarantee on qualifying earnings (so excluding overtime), and a month-by-month compounding projection net of
 fees and contributions tax.
 
 ## Deploying to Vercel from GitHub
@@ -72,14 +72,21 @@ player's own `localStorage`.
 
 ## Accuracy and the boring disclaimer
 
-Figures are for the **2025-26 Australian financial year** and assume a single resident with no
-dependants: 16% on income from $18,201 to $45,000, 30% to $135,000, 37% to $190,000 and 45% above,
-a 2% Medicare levy, a 12% Super Guarantee, a 15% contributions tax and a $30,000 concessional cap.
+Figures are for the **2026-27 Australian financial year** and assume a single resident with no
+dependants: 15% on income from $18,201 to $45,000, 30% to $135,000, 37% to $190,000 and 45% above,
+a 2% Medicare levy, a 12% Super Guarantee, a 15% contributions tax, a $32,500 concessional cap and a
+$26.44 national minimum wage.
 
-Rates and thresholds change constantly (the 16% bracket is already legislated to step down to 15%
-and then 14%, Medicare levy thresholds are indexed most years, and the minimum wage moves every
-1 July). PAYG numbers are estimates: real payroll uses the ATO withholding schedules, which round
-differently.
+Everything was checked against the official sources for 2026-27, which brought in several changes:
+the second bracket fell from 16% to 15% on 1 July 2026 (and is legislated to reach 14% on 1 July
+2027), contribution caps rose to $32,500 and $130,000, payday super replaced the quarterly deadlines
+with a 7 business day rule and replaced "ordinary time earnings" with "qualifying earnings" as the
+super base (overtime is still excluded), the HELP threshold moved to $69,528, and a standard $1,000
+work-related expenses deduction replaced the old $300 no-receipts rule.
+
+Rates and thresholds keep moving. Medicare levy low-income thresholds are indexed a year in arrears,
+so the ones here ($28,011 shading in to $35,013) are the latest published. PAYG numbers are
+estimates: real payroll uses the ATO withholding schedules, which round differently.
 
 This is general educational information and comedy, **not personal financial or tax advice**. The
 authoritative sources are [ato.gov.au](https://www.ato.gov.au),

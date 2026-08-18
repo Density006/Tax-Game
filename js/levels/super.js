@@ -4,7 +4,7 @@
    screen, because a number that big deserves a graph.
    ============================================================ */
 import { SUPER_FACTS, SHIFTS } from "../data.js";
-import { SUPER, projectSuper, money, bigMoney, pct, MIN_WAGE_HOURLY, CASUAL_LOADING } from "../tax.js";
+import { SUPER, projectSuper, money, bigMoney, pct, MIN_WAGE_HOURLY, CASUAL_LOADING, CO_CONTRIBUTION } from "../tax.js";
 import { h, levelShell, speech, infoCards, setProgress, footNav } from "../ui.js";
 import { sfx } from "../audio.js";
 import { toast, confetti, countUp } from "../fx.js";
@@ -22,7 +22,7 @@ export function mount({ next }) {
       id: "super",
       num: META.num,
       title: "The Time Machine",
-      lede: "Superannuation is the least exciting word for the most exciting maths in your life. Your boss puts 12% of your ordinary earnings into a locked account, and then time does something ridiculous to it.",
+      lede: "Superannuation is the least exciting word for the most exciting maths in your life. Your boss puts 12% of your qualifying earnings into a locked account, and then time does something ridiculous to it.",
       colour: META.colour,
     })
   );
@@ -61,8 +61,9 @@ export function mount({ next }) {
         <div class="slider-row">
           <label for="s-extra">Extra you add yourself, per week <span data-l="extraWeekly"></span></label>
           <input id="s-extra" type="range" min="0" max="50" step="5" value="0" data-k="extraWeekly" />
-          <small>After-tax contributions dodge the 15% haircut, and under about $45,000 of income the government may
-          chip in a co-contribution of up to $500.</small>
+          <small>After-tax contributions dodge the 15% haircut, and if you earn under ${money(CO_CONTRIBUTION.lower)}
+          the government may chip in a co-contribution of up to ${money(CO_CONTRIBUTION.max)} (phasing out at
+          ${money(CO_CONTRIBUTION.upper)}).</small>
         </div>
       </div>
 
@@ -142,7 +143,7 @@ export function mount({ next }) {
     const weeklySg = ote * SUPER.rate;
     summary.innerHTML = `
       At $${cfg.rate.toFixed(2)} an hour plus ${pct(CASUAL_LOADING, 0)} casual loading, ${cfg.hours} hours a week is
-      <b>${money(ote)}</b> of ordinary time earnings. Your employer adds <b>${money(weeklySg)}</b> of super a week
+      <b>${money(ote)}</b> of qualifying earnings. Your employer adds <b>${money(weeklySg)}</b> of super a week
       (<b>${money(weeklySg * 52)}</b> a year), and the fund takes ${pct(SUPER.contributionsTax, 0)} contributions tax
       on the way in. Over ${p.months / 12 | 0} years that is <b>${money(p.contributed)}</b> of actual contributions.`;
 

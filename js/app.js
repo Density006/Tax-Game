@@ -192,7 +192,7 @@ function certificateScreen() {
           <li>Tax rates are marginal. Earning more is never a net loss, and your average rate is always lower than your top bracket.</li>
           <li>Super is <b>${pct(SUPER.rate, 0)}</b> paid on top of your wage, taxed at <b>${pct(SUPER.contributionsTax, 0)}</b> inside the fund, locked until 60, and it is the highest paid job your money will ever have.</li>
           <li>Read every payslip: rate, hours, PAYG, deductions, super. Then check myGov to confirm the super actually landed.</li>
-          <li>Lodge between 1 July and 31 October, claim only what you spent and can prove, keep records five years.</li>
+          <li>Lodge between 1 July and 31 October. From 2026-27 a standard <b>$1,000</b> work-related deduction lands automatically with no receipts, so only itemise if your real expenses beat it, and then keep every record for five years.</li>
         </ol>
       </div>
 

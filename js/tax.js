@@ -1,38 +1,41 @@
 /* ============================================================
    tax.js : the maths engine
-   Australian resident individual figures, 2025-26 financial year.
+   Australian resident individual figures, 2026-27 financial year.
    Everything here is an estimate for teaching purposes. Payroll
    software uses the ATO withholding coefficient schedules, which
    round differently, so real payslips land a dollar or two away.
    ============================================================ */
 
-export const FY = "2025-26";
+export const FY = "2026-27";
 
-/* Resident income tax brackets (2025-26). The first slice of income is
+/* Resident income tax brackets (2026-27). The first slice of income is
    always tax free, and only the dollars inside a bracket pay that bracket's
-   rate. Legislated changes step the 16% rate down to 15% (2026-27) and
-   14% (2027-28), so always re-check ato.gov.au. */
+   rate. The second bracket dropped from 16% to 15% on 1 July 2026 and is
+   legislated to fall again to 14% on 1 July 2027, so re-check ato.gov.au. */
 export const BRACKETS = [
   { from: 0,      to: 18200,    rate: 0.00, name: "The freebie",      colour: "#39e0ff" },
-  { from: 18200,  to: 45000,    rate: 0.16, name: "First job zone",   colour: "#c8ff2e" },
+  { from: 18200,  to: 45000,    rate: 0.15, name: "First job zone",   colour: "#c8ff2e" },
   { from: 45000,  to: 135000,   rate: 0.30, name: "Real job zone",    colour: "#ffb020" },
   { from: 135000, to: 190000,   rate: 0.37, name: "Fancy zone",       colour: "#ff3d81" },
   { from: 190000, to: Infinity, rate: 0.45, name: "Yacht zone",       colour: "#a67bff" },
 ];
 
 /* Medicare levy: 2% of taxable income, phased in at 10c per dollar
-   above the low-income threshold (single, no dependants). */
-export const MEDICARE = { rate: 0.02, lower: 27222, upper: 34027 };
+   above the low-income threshold (single, no dependants). These are the
+   latest published thresholds (2025-26, lifted 2.9% in the May 2026 Budget).
+   They are indexed every year and the 2026-27 figures are announced in the
+   following Budget, so treat them as the current best estimate. */
+export const MEDICARE = { rate: 0.02, lower: 28011, upper: 35013 };
 
 /* Low Income Tax Offset: reduces tax payable, cannot create a refund
-   on its own. This is why the real tax-free point sits near $22,575. */
+   on its own. This is why the real tax-free point sits near $22,867. */
 export const LITO = { max: 700, taper1From: 37500, taper1Rate: 0.05, taper2From: 45000, taper2Rate: 0.015 };
 
 export const SUPER = {
-  rate: 0.12,                 // Super Guarantee, 12% from 1 July 2025
+  rate: 0.12,                 // Super Guarantee, 12% since 1 July 2025, no further steps legislated
   contributionsTax: 0.15,     // taken inside the fund on the way in
-  concessionalCap: 30000,
-  nonConcessionalCap: 120000,
+  concessionalCap: 32500,     // indexed up from $30,000 on 1 July 2026
+  nonConcessionalCap: 130000, // four times the concessional cap
   under18HoursRule: 30,       // under 18 needs more than 30 hours/week
   preservationAge: 60,
   fhsssPerYear: 15000,
@@ -44,14 +47,28 @@ export const SUPER = {
 
 export const NO_TFN_RATE = 0.47; // 45% top rate + 2% Medicare levy
 export const TFN_GRACE_DAYS = 28;
-export const MIN_WAGE_HOURLY = 24.95;   // national minimum wage, 1 July 2025
+export const MIN_WAGE_HOURLY = 26.44;   // national minimum wage, 1 July 2026
+export const MIN_WAGE_WEEKLY = 1004.90; // 38 hour week
 export const CASUAL_LOADING = 0.25;
 
-/* HELP/HECS repayment, marginal system from 2025-26. Estimate only. */
-export const HELP = [
-  { from: 67000,  to: 125000,   rate: 0.15 },
-  { from: 125000, to: Infinity, rate: 0.17 },
-];
+/* Standard deduction for work-related expenses, from the 2026-27 income year.
+   Applied automatically, no spending and no records required, and reduced by
+   any work-related expenses you claim instead. */
+export const STANDARD_DEDUCTION = 1000;
+
+/* Government super co-contribution, 2026-27 income thresholds. */
+export const CO_CONTRIBUTION = { max: 500, lower: 49293, upper: 64293 };
+
+/* HELP/HECS repayment, marginal system, 2026-27 thresholds. Above the cap
+   the repayment is simply 10% of total repayment income. Estimate only. */
+export const HELP = {
+  bands: [
+    { from: 69528,  to: 129717, rate: 0.15 },
+    { from: 129717, to: 186050, rate: 0.17 },
+  ],
+  capFrom: 186050,
+  capRate: 0.10,
+};
 
 /* ---------------------------------------------------------------- */
 
@@ -90,8 +107,9 @@ export function medicareLevy(taxable) {
 }
 
 export function helpRepayment(taxable) {
+  if (taxable >= HELP.capFrom) return taxable * HELP.capRate;
   let owed = 0;
-  for (const band of HELP) {
+  for (const band of HELP.bands) {
     if (taxable <= band.from) break;
     owed += (Math.min(taxable, band.to) - band.from) * band.rate;
   }
@@ -132,8 +150,11 @@ export function marginalRate(taxable, { help = false } = {}) {
   if (taxable > LITO.taper1From && taxable < LITO.taper2From) rate += LITO.taper1Rate;
   else if (taxable >= LITO.taper2From && lito(taxable) > 0) rate += LITO.taper2Rate;
   if (help) {
-    const band = HELP.find((x) => taxable >= x.from && taxable < x.to);
-    if (band) rate += band.rate;
+    if (taxable >= HELP.capFrom) rate += HELP.capRate;
+    else {
+      const band = HELP.bands.find((x) => taxable >= x.from && taxable < x.to);
+      if (band) rate += band.rate;
+    }
   }
   return rate;
 }
@@ -179,10 +200,11 @@ export function payRun({
   const loading = casual ? CASUAL_LOADING : 0;
   const baseRate = hourlyRate * (1 + loading);
   const ordinary = baseRate * hours;
-  const overtime = baseRate * 1.5 * overtimeHours; // time and a half, and NOT super-able
+  const overtime = baseRate * 1.5 * overtimeHours; // time and a half, and still NOT super-able
   const gross = ordinary + overtime;
   const tax = paygWithholding(gross, cycle, { tfn, help, claimThreshold });
-  // Super Guarantee is calculated on ordinary time earnings only.
+  // Super Guarantee is calculated on qualifying earnings, which replaced
+  // ordinary time earnings on 1 July 2026 and still excludes overtime.
   const superAmt = ordinary * SUPER.rate;
   return {
     cycle,
@@ -210,7 +232,7 @@ export function payRun({
 export function projectSuper({
   startAge = 17,
   endAge = 60,
-  weeklyOte = 400,
+  weeklyOte = 400, // weekly qualifying earnings
   returnPct = 7.5,
   feePct = 0.85,
   extraWeekly = 0,

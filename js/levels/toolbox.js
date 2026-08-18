@@ -7,7 +7,7 @@
 import { CHEATSHEET, LINKS, SHIFTS } from "../data.js";
 import {
   payRun, assess, money, money2, pct, PERIODS, SUPER, MIN_WAGE_HOURLY,
-  NO_TFN_RATE, FY, projectSuper,
+  NO_TFN_RATE, FY, projectSuper, CASUAL_LOADING,
 } from "../tax.js";
 import { h, levelShell, speech, footNav, setProgress, escapeHtml } from "../ui.js";
 import { sfx } from "../audio.js";
@@ -45,12 +45,12 @@ export const CHECKLIST = [
   {
     when: "Every payday",
     title: "Read the payslip, not just the bank alert",
-    body: "Right hourly rate, every hour you worked, correct penalty rates, PAYG withheld, nothing deducted that you did not authorise in writing, and super at 12% of your ordinary time earnings.",
+    body: "Right hourly rate, every hour you worked, correct penalty rates, PAYG withheld, nothing deducted that you did not authorise in writing, and super at 12% of your qualifying earnings.",
   },
   {
-    when: "Every few months",
+    when: "Every month or so",
     title: "Confirm the super actually arrived",
-    body: "A payslip saying super was <i>accrued</i> is not proof it was <i>paid</i>. Log into myGov, look at your fund balance, and if it is missing, ask your employer in writing, then lodge an unpaid super enquiry with the ATO.",
+    body: "A payslip saying super was <i>accrued</i> is not proof it was <i>paid</i>. Since payday super started on 1 July 2026 it has to reach your fund within <b>7 business days</b> of each payday, so you no longer wait a quarter to find out. Log into myGov, look at your fund balance, and if it is missing, ask your employer in writing, then lodge an unpaid super enquiry with the ATO.",
   },
   {
     when: "1 July to 31 October",
@@ -96,7 +96,7 @@ export function mount({ next }) {
           <div class="field">
             <span>Hourly rate, before casual loading</span>
             <input class="input" type="number" min="10" max="200" step="0.05" value="${MIN_WAGE_HOURLY}" data-f="rate" />
-            <small>National minimum wage is $${MIN_WAGE_HOURLY.toFixed(2)} from 1 July 2025. Your award may be higher, and junior rates are a percentage of the adult rate.</small>
+            <small>National minimum wage is $${MIN_WAGE_HOURLY.toFixed(2)} an hour from 1 July 2026, or $${(MIN_WAGE_HOURLY * (1 + CASUAL_LOADING)).toFixed(2)} for a casual. Your award may be higher, and junior rates are a percentage of the adult rate.</small>
           </div>
           <div class="field">
             <span>Ordinary hours this pay</span>
@@ -105,7 +105,7 @@ export function mount({ next }) {
           <div class="field">
             <span>Overtime hours (paid at time and a half)</span>
             <input class="input" type="number" min="0" max="40" step="0.5" value="0" data-f="ot" />
-            <small>Overtime is generally not ordinary time earnings, so no super is paid on it.</small>
+            <small>Overtime is not part of qualifying earnings, so no super is paid on it.</small>
           </div>
           <div class="field">
             <span>Pay cycle</span>
@@ -142,9 +142,10 @@ export function mount({ next }) {
         </table>
       </div>
       <p style="font-size:12px;color:var(--muted);margin-top:12px;line-height:1.6">
-        Thresholds get indexed and rates get legislated. The 16% bracket is already scheduled to step down to 15%
-        and then 14% in later years, Medicare levy thresholds move most years, and the minimum wage changes every
-        1 July. Treat this as a snapshot, not scripture.
+        Thresholds get indexed and rates get legislated. The second bracket already dropped from 16% to 15% on
+        1 July 2026 and is legislated to fall to 14% on 1 July 2027, Medicare levy thresholds move most years (the
+        ones above are the latest published), and the minimum wage changes every 1 July. Treat this as a snapshot,
+        not scripture.
       </p>
     </section>
 
@@ -200,7 +201,7 @@ export function mount({ next }) {
       <div class="ps-row"><span>PAYG tax withheld${opts.tfn ? "" : " (no TFN: flat 47%)"}${opts.help ? " incl. HELP" : ""}</span><span>- ${money2(r.tax)}</span></div>
       <div class="ps-row ps-row--total"><span>Net pay to your account</span><span>${money2(r.net)}</span></div>
       <p class="payslip__sect">Superannuation (on top, not deducted)</p>
-      <div class="ps-row"><span>Super guarantee @ 12% of ordinary earnings</span><span>${money2(r.superAmt)}</span></div>
+      <div class="ps-row"><span>Super guarantee @ 12% of qualifying earnings</span><span>${money2(r.superAmt)}</span></div>
       <div class="ps-row"><span>Lands in your fund after 15% contributions tax</span><span>${money2(r.superInFundAfterTax)}</span></div>`;
 
     const p40 = projectSuper({ startAge: 18, endAge: 60, weeklyOte: r.ordinary * (periods / 52), returnPct: 7.5, feePct: 0.85 });
@@ -217,7 +218,7 @@ export function mount({ next }) {
     if (!f.threshold.checked) flags.push("Not claiming the tax-free threshold withholds more from dollar one, which is correct for a second job but wrong for your only job.");
     if (opts.hourlyRate < MIN_WAGE_HOURLY && !opts.casual) flags.push(`$${opts.hourlyRate.toFixed(2)} is below the national minimum wage. Junior rates can be legitimately lower by age, so check the Fair Work pay calculator.`);
     if (r.annualGross > 0 && r.annualGross < 18200) flags.push("On this pattern you would earn under the tax-free threshold, so most or all withheld tax comes back when you lodge. Lodge anyway.");
-    if (opts.overtimeHours > 0) flags.push("Overtime is included in the tax above but excluded from super, which is exactly how ordinary time earnings work.");
+    if (opts.overtimeHours > 0) flags.push("Overtime is included in the tax above but excluded from super, which is exactly how qualifying earnings work.");
     caveat.innerHTML = `${flags.map((x) => `\u{26A0}\u{FE0F} ${x}`).join("<br/><br/>") || "Looks like a normal, boring, correctly paid job. Ideal."}
       <br/><br/>Estimates only, single resident, no dependants, no other income and no Medicare levy surcharge or exemption.
       Real withholding uses the ATO tax tables and rounds to whole dollars.`;

@@ -150,8 +150,9 @@ export function mount({ next }) {
             : `All eight found, with ${falseAlarms} false alarm${falseAlarms === 1 ? "" : "s"}. Still a pass.`}
         </p>
         <p style="margin-top:8px"><b>The 60 second payslip check, every payday:</b> is my hourly rate right, are all my
-        hours there, is super at 12% of my ordinary hours, is anything deducted that I did not authorise in writing,
-        and did the super actually land in my fund (check myGov, not the payslip).</p>
+        hours there, is super 12% of my qualifying earnings, is anything deducted that I did not authorise in writing,
+        and did the super actually land in my fund (check myGov, not the payslip, and it should arrive within 7 business
+        days of payday).</p>
       </div>`);
     body.querySelector(".panel.stack").appendChild(verdict);
     toast("Payslip literacy unlocked", "gold");

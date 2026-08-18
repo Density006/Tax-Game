@@ -1,6 +1,6 @@
 /* ============================================================
    data.js : every word of content, in one place.
-   Australia, 2025-26 financial year. Facts checked against the
+   Australia, 2026-27 financial year. Facts checked against the
    ATO, Fair Work and Moneysmart. Jokes checked against nobody.
    ============================================================ */
 
@@ -160,27 +160,27 @@ export const BRACKET_QUIZ = [
       "You pay 30% but get most of it back automatically.",
     ],
     answer: 1,
-    why: "Brackets are <strong>marginal</strong>. Your first $18,200 is tax free, the next chunk to $45,000 is taxed at 16%, and only the last $500 pays 30%. Your total tax is about $4,438 plus levy, an average rate near 11%, not 30%.",
+    why: "Brackets are <strong>marginal</strong>. Your first $18,200 is tax free, the next chunk to $45,000 is taxed at 15%, and only the last $500 pays 30%. Your total tax is about $4,170 plus levy, an average rate near 9%, not 30%.",
   },
   {
     q: "You earn $40,000. Your boss offers an extra shift worth $1,000 a year. Your cousin says “don't take it, you will end up with less.”",
     options: [
       "Cousin is right, extra income can leave you worse off.",
-      "Cousin is wrong. You keep about $770 of it.",
+      "Cousin is wrong. You keep about $780 of it.",
       "Cousin is right, but only for casual employees.",
     ],
     answer: 1,
-    why: "Extra income is <em>never</em> a net loss under a marginal system. At $40,000 your next dollar meets 16% tax, the 2% Medicare levy and a 5c Low Income Tax Offset taper: a 23% effective slice. You keep about <strong>$770</strong> of the $1,000. Take the shift.",
+    why: "Extra income is <em>never</em> a net loss under a marginal system. At $40,000 your next dollar meets 15% tax, the 2% Medicare levy and a 5c Low Income Tax Offset taper: a 22% effective slice. You keep about <strong>$780</strong> of the $1,000. Take the shift.",
   },
   {
     q: "The tax-free threshold is $18,200. So the first dollar of tax hits at $18,201, right?",
     options: [
       "Correct, $18,201 exactly.",
-      "Actually you pay nothing until about $22,575, thanks to the Low Income Tax Offset.",
+      "Actually you pay nothing until about $22,867, thanks to the Low Income Tax Offset.",
       "Wrong, tax starts at $45,000.",
     ],
     answer: 1,
-    why: "The Low Income Tax Offset knocks up to <strong>$700</strong> off your tax bill, which cancels out the 16% charged on the first $4,375 above the threshold. So the <em>effective</em> tax-free point is around <strong>$22,575</strong>. It shrinks as your income climbs.",
+    why: "The Low Income Tax Offset knocks up to <strong>$700</strong> off your tax bill, which cancels out the 15% charged on the first $4,667 above the threshold. So the <em>effective</em> tax-free point is around <strong>$22,867</strong>. It shrinks as your income climbs.",
   },
   {
     q: "Your payslip shows tax withheld every week. What is that money, technically?",
@@ -209,7 +209,7 @@ export const PAYSLIP = {
       value: "$327.60",
       flaw: true,
       title: "That rate is too low",
-      why: "The national minimum wage is <strong>$24.95 an hour</strong> from 1 July 2025, and a casual gets a <strong>25% loading</strong> on top, so around $31.19. Most retail and hospitality workers are covered by an award with junior rates by age (a 19 year old often sits at 80% of the adult rate) but $18.20 flat for a 19 year old casual does not clear it. Check your award on fairwork.gov.au.",
+      why: "The national minimum wage is <strong>$26.44 an hour</strong> from 1 July 2026 ($1,004.90 a week), and a casual on it must get at least <strong>$33.05</strong> once the 25% loading is added. Most retail and hospitality workers are covered by an award with junior rates by age (a 19 year old often sits at 80% of the adult rate) but $18.20 flat for a 19 year old casual does not clear it. Check your award on fairwork.gov.au.",
     },
     {
       id: "hours",
@@ -259,7 +259,7 @@ export const PAYSLIP = {
       value: "$31.12",
       flaw: true,
       title: "Wrong rate, by a lot",
-      why: "The Super Guarantee is <strong>12%</strong> from 1 July 2025, not 9.5% (that rate expired in 2021). It is paid <em>on top of</em> your wage, never out of it, on your ordinary time earnings. The $450 a month minimum was scrapped in July 2022, so a four hour shift earns super too.",
+      why: "The Super Guarantee is <strong>12%</strong> and has been since 1 July 2025, not 9.5% (that rate expired in 2021). It is paid <em>on top of</em> your wage, never out of it, on your <strong>qualifying earnings</strong>. The $450 a month minimum was scrapped in July 2022, so a four hour shift earns super too.",
     },
     {
       id: "superpaid",
@@ -267,7 +267,7 @@ export const PAYSLIP = {
       value: "PENDING",
       flaw: true,
       title: "Accrued is not paid",
-      why: "Super only counts once it lands in your fund. Employers must pay by the quarterly deadlines (28 days after each quarter ends), and payday super reform tightens that to within days of each payday. Check it yourself in myGov under Super. Unpaid super gets reported to the ATO.",
+      why: "Super only counts once it lands in your fund, and “next quarter” is no longer a thing. Since <strong>payday super</strong> started on 1 July 2026, contributions must be <em>received by your fund within 7 business days of each payday</em> (20 business days for the first contribution at a new job). Check it yourself in myGov under Super. Unpaid super gets reported to the ATO.",
     },
     { section: "THE BORING BUT CORRECT BITS" },
     { id: "ytd", label: "Year to date gross", value: "$4,912.60", flaw: false, why: "Year to date totals are exactly what should be here. Useful for checking you are still under the tax-free threshold." },
@@ -282,8 +282,8 @@ export const SUPER_FACTS = [
   {
     accent: "#c8ff2e",
     h: "It is your money, paid on top",
-    p: "Super is <b>12%</b> of your ordinary time earnings, paid by your employer <i>as well as</i> your wage, into a fund with your name on it. It is not a tax and it is not deducted from your pay.",
-    note: "Ordinary time earnings means normal hours plus most loadings and penalty rates. Overtime is generally excluded, which is why overtime feels good now and does nothing for future you.",
+    p: "Super is <b>12%</b> of your qualifying earnings, paid by your employer <i>as well as</i> your wage, into a fund with your name on it. It is not a tax and it is not deducted from your pay.",
+    note: "Qualifying earnings replaced ordinary time earnings on 1 July 2026: normal hours, most loadings and penalty rates, allowances, commissions and salary sacrificed amounts. Overtime is still excluded, which is why overtime feels great now and does nothing for future you.",
   },
   {
     accent: "#39e0ff",
@@ -301,7 +301,7 @@ export const SUPER_FACTS = [
     accent: "#ffb020",
     h: "Taxed at 15% on the way in",
     p: "Employer contributions are <b>concessional</b>, taxed at 15% inside the fund rather than at your marginal rate. Earn under $37,000 and the Low Income Super Tax Offset refunds up to <b>$500</b> of that tax.",
-    note: "Concessional cap: $30,000 a year including your employer's contributions, with unused cap carried forward for five years if your total super balance is under $500,000.",
+    note: "Concessional cap: $32,500 a year from 1 July 2026, including your employer's contributions, with unused cap carried forward for five years if your total super balance is under $500,000. After-tax contributions have their own $130,000 cap.",
   },
   {
     accent: "#ff3d81",
@@ -345,6 +345,15 @@ export const DEDUCTION_RULES = [
   "You have a record to prove it, usually a receipt.",
 ];
 
+/* New from the 2026-27 income year and the reason this level is now optional
+   for most first jobs: a standard $1,000 work-related expenses deduction. */
+export const STANDARD_DEDUCTION_NOTE = `From the <b>2026-27</b> income year there is a <b>standard $1,000
+  deduction</b> for work-related expenses. It is applied automatically, you do not have to spend anything
+  and you do not need a single receipt, and it replaced the old rule that let you claim up to $300 without them.
+  It is reduced by any work-related expenses you claim instead, so the choice is simple: if your real,
+  provable expenses come to more than $1,000, itemise them the usual way and keep every record. If they do
+  not, take the free $1,000 and go outside. Either way, if your employer reimbursed you, it is theirs, not yours.`;
+
 /* ---------------------------------------------------------------- SHIFT 6 */
 export const BOSS_QUESTIONS = [
   {
@@ -384,10 +393,10 @@ export const BOSS_QUESTIONS = [
   },
   {
     q: "You work 6 hours of overtime. Does super get paid on it?",
-    options: ["Yes, super applies to every dollar", "Generally no, overtime sits outside ordinary time earnings", "Only if it is a Sunday", "Only above 38 hours a week"],
+    options: ["Yes, super applies to every dollar", "Generally no, overtime sits outside qualifying earnings", "Only if it is a Sunday", "Only above 38 hours a week"],
     answer: 1,
     taunt: "I pay super on everything. Probably. Roughly.",
-    why: "The Super Guarantee is calculated on <strong>ordinary time earnings</strong>. Overtime is generally excluded, while penalty rates and most loadings for ordinary hours are included.",
+    why: "Since 1 July 2026 the Super Guarantee is calculated on <strong>qualifying earnings</strong>, which replaced ordinary time earnings. Overtime is still excluded. Penalty rates, most allowances, commissions and salary sacrificed amounts for your ordinary hours are all in.",
   },
   {
     q: "By when must you lodge your own tax return for the year ending 30 June?",
@@ -408,7 +417,7 @@ export const BOSS_QUESTIONS = [
     options: ["Until you get the refund", "1 year", "5 years from lodging your return", "Forever, in a shoebox"],
     answer: 2,
     taunt: "I keep mine in the glovebox, spiritually.",
-    why: "<strong>Five years</strong> from the date you lodge. Photos of receipts are fine, and the ATO app can store them. If total work expenses are $300 or less you can claim without receipts, but you still have to have actually spent it.",
+    why: "<strong>Five years</strong> from the date you lodge. Photos of receipts are fine, and the ATO app can store them. From 2026-27 the standard $1,000 work-related deduction needs no receipts at all, but the moment you claim more than that, every dollar of it has to be provable.",
   },
   {
     q: "The boss offers cash in hand, no payslip, no records. What is true?",
@@ -419,10 +428,10 @@ export const BOSS_QUESTIONS = [
   },
   {
     q: "What is the annual concessional (before tax) contributions cap?",
-    options: ["$27,500", "$30,000 including employer super", "$120,000", "There is no cap"],
-    answer: 1,
+    options: ["$27,500", "$30,000, same as it has always been", "$32,500, including your employer's super", "There is no cap"],
+    answer: 2,
     taunt: "Caps are more of a guideline.",
-    why: "<strong>$30,000</strong>, and your employer's Super Guarantee counts toward it. Non-concessional (after tax) contributions have a separate $120,000 cap. Go over and you pay extra tax.",
+    why: "<strong>$32,500</strong> from 1 July 2026, indexed up from $30,000, and your employer's Super Guarantee counts toward it. Non-concessional (after tax) contributions have a separate <strong>$130,000</strong> cap. Go over either one and you pay extra tax.",
   },
   {
     q: "How quickly must a payslip reach you after you are paid?",
@@ -456,24 +465,27 @@ export const DEBRA_DEFEAT = [
 /* ---------------------------------------------------------------- TOOLBOX */
 export const CHEATSHEET = [
   ["Tax-free threshold", "First $18,200 of income, taxed at 0%", "$18,200"],
-  ["Effective tax-free point", "Once the Low Income Tax Offset is counted", "~$22,575"],
-  ["Tax rate, $18,201 to $45,000", "Your likely first-job bracket", "16%"],
+  ["Effective tax-free point", "Once the Low Income Tax Offset is counted", "~$22,867"],
+  ["Tax rate, $18,201 to $45,000", "Your likely first-job bracket, 14% from 1 July 2027", "15%"],
   ["Tax rate, $45,001 to $135,000", "The next slice only, not all of it", "30%"],
-  ["Medicare levy", "On top of income tax, phases in from ~$27,222", "2%"],
+  ["Medicare levy", "On top of income tax, phases in from ~$28,011", "2%"],
   ["No TFN withholding", "Top rate plus Medicare levy, after 28 days", "47%"],
-  ["Super Guarantee", "Paid by your employer on ordinary time earnings", "12%"],
+  ["Super Guarantee", "Paid by your employer on your qualifying earnings", "12%"],
   ["Super contributions tax", "Charged inside the fund on the way in", "15%"],
-  ["Concessional cap", "Includes your employer's super", "$30,000/yr"],
-  ["Non-concessional cap", "Your own after-tax contributions", "$120,000/yr"],
+  ["Concessional cap", "Includes your employer's super", "$32,500/yr"],
+  ["Non-concessional cap", "Your own after-tax contributions", "$130,000/yr"],
   ["Under 18 super rule", "Entitled only in weeks you work more than this", "30 hrs"],
   ["Preservation age", "Born after June 1964", "60"],
-  ["National minimum wage", "From 1 July 2025, before casual loading", "$24.95/hr"],
+  ["National minimum wage", "From 1 July 2026, before casual loading", "$26.44/hr"],
+  ["Casual on the minimum wage", "Minimum wage plus the 25% loading", "$33.05/hr"],
   ["Casual loading", "Instead of paid leave and notice", "25%"],
   ["Payslip deadline", "After each pay, by law", "1 work day"],
+  ["Super payment deadline", "Received by your fund after each payday", "7 bus. days"],
+  ["Standard deduction", "Work expenses, no receipts, from 2026-27", "$1,000"],
   ["Tax return deadline", "Lodging yourself through myTax", "31 October"],
   ["Keep records for", "From the date you lodge", "5 years"],
   ["Working from home rate", "Fixed rate method, per hour", "$0.70/hr"],
-  ["HELP repayment threshold", "Marginal repayments start above this", "~$67,000"],
+  ["HELP repayment threshold", "Marginal repayments start above this", "$69,528"],
   ["First Home Super Saver", "Voluntary contributions you can withdraw", "$50,000"],
 ];
 

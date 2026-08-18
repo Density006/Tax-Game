@@ -42,7 +42,7 @@ export function mount({ next }) {
           <div class="slider-row">
             <label for="inc">Your annual income <span data-inc-label>$34,000</span></label>
             <input class="range" id="inc" type="range" min="0" max="260000" step="500" value="34000" />
-            <small>A casual doing 15 hours a week at award rates lands around $24,000 to $30,000.</small>
+            <small>A casual doing 15 hours a week on the minimum wage lands around $25,800 a year. Most first jobs sit between $20,000 and $35,000.</small>
           </div>
           <label class="switch"><input type="checkbox" data-help /> I have a HELP / HECS study debt</label>
         </div>
@@ -66,9 +66,9 @@ export function mount({ next }) {
 
     <div class="grid grid--2">
       <div class="mythbox" style="border-color:var(--cyan);background:rgba(57,224,255,0.08)">
-        <h4 style="color:var(--cyan)">Galaxy brain detail: the sneaky 23% zone</h4>
-        <p>Between <b>$37,500</b> and <b>$45,000</b> your true marginal rate is not 16%. It is about <b>23%</b>, because
-        you pay 16c tax, 2c Medicare levy, and lose 5c of the Low Income Tax Offset on every extra dollar. Nothing on your
+        <h4 style="color:var(--cyan)">Galaxy brain detail: the sneaky 22% zone</h4>
+        <p>Between <b>$37,500</b> and <b>$45,000</b> your true marginal rate is not 15%. It is about <b>22%</b>, because
+        you pay 15c tax, 2c Medicare levy, and lose 5c of the Low Income Tax Offset on every extra dollar. Nothing on your
         payslip mentions this. It is the most quietly annoying slope in the tax system, and you can now explain it at parties.</p>
       </div>
       <div class="mythbox" style="border-color:var(--violet);background:rgba(166,123,255,0.08)">
@@ -133,7 +133,7 @@ export function mount({ next }) {
       ${readout("Income tax", money(a.incomeTax), "var(--amber)", "Before offsets and levies")}
       ${readout("Low Income Tax Offset", `- ${money(a.lito)}`, "var(--green)", "Reduces tax, cannot create a refund")}
       ${readout("Medicare levy", money(a.medicare), "var(--pink)", `2%, phasing in from ${money(MEDICARE.lower)}`)}
-      ${help ? readout("HELP repayment", money(a.help), "var(--violet)", "Marginal, above about $67,000") : ""}
+      ${help ? readout("HELP repayment", money(a.help), "var(--violet)", "Marginal, above $69,528") : ""}
       ${readout("Total tax", money(a.total), "var(--red)", "What actually leaves your pay")}
       ${readout("Take home", money(a.takeHome), "var(--lime)", `${money(a.takeHome / 52)} a week`)}
       ${readout("Average rate", pct(a.averageRate), "var(--cyan)", "Total tax divided by income")}
@@ -149,7 +149,7 @@ export function mount({ next }) {
            ? "Which would be alarming, so it never happens."
            : `You are <b>never</b> worse off for earning more: the worst case here is keeping ${pct(keep / 100, 0)} of it.`}
          ${income > LITO.taper1From && income < LITO.taper2From
-           ? " You are currently standing in the sneaky 23% zone, see below."
+           ? " You are currently standing in the sneaky 22% zone, see below."
            : ""}`;
   }
 
